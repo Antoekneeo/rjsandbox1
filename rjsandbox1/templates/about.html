@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}About - Cookie Jar{% endblock %}
+
+{% block content %}
+<main class="about-container" role="main">
+    <div class="about-hero">
+        <h1>Welcome to Cookie Jar</h1>
+        <p class="tagline">Your digital recipe box for the world's best cookie recipes</p>
+        <div class="cookie-icons">
+            <span>🍪</span><span>🍪</span><span>🍪</span>
+        </div>
+    </div>
+
+    <div class="about-content">
+        <section class="about-section">
+            <h2>Our Story</h2>
+            <p>Cookie Jar started as a passion project by a team of baking enthusiasts who wanted to create the ultimate collection of cookie recipes. We believe that every great cookie deserves to be shared, and that's exactly what we're doing here.</p>
+            <p>Whether you're a baking novice or a seasoned pastry chef, our collection has something for everyone. From classic chocolate chip to innovative flavor combinations, we've got you covered.</p>
+        </section>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👩‍🍳</div>
+                <h3>Expert-Approved</h3>
+                <p>Every recipe is tested multiple times to ensure perfect results every time you bake.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Endless Variety</h3>
+                <p>Discover cookies for every occasion, dietary need, and skill level.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Always Accessible</h3>
+                <p>Access your favorite recipes anytime, anywhere, on any device.</p>
+            </div>
+        </div>
+
+        <section class="baking-tips">
+            <h2>Baking Tips</h2>
+            <div class="tips-grid">
+                <div class="tip">
+                    <h4>Room Temperature Ingredients</h4>
+                    <p>For best results, make sure your butter and eggs are at room temperature before you start baking.</p>
+                </div>
+                <div class="tip">
+                    <h4>Proper Measuring</h4>
+                    <p>Use a kitchen scale for precise measurements, especially for flour, to ensure consistent results.</p>
+                </div>
+                <div class="tip">
+                    <h4>Chill Your Dough</h4>
+                    <p>Don't skip chilling the dough - it helps prevent cookies from spreading too much while baking.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.about-hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #fdf6e3 0%, #f8e7c9 100%);
+    border-radius: var(--border-radius);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 15a5 5 0 0 1 10 0v10a5 5 0 0 1-10 0V15zM75 40a5 5 0 0 1 0 10H65a5 5 0 0 1 0-10h10zM25 65a5 5 0 0 1 0-10h10a5 5 0 0 1 0 10H25z' fill='%23E67E22' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.about-hero h1 {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    font-family: 'Cookie', cursive;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.05);
+}
+
+.tagline {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.cookie-icons {
+    font-size: 2rem;
+    letter-spacing: 10px;
+    margin: 20px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-section {
+    margin-bottom: 50px;
+    background: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.about-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 2rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.about-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.baking-tips {
+    background: #f9f5f0;
+    padding: 40px;
+    border-radius: var(--border-radius);
+    margin-top: 50px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.tip {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.tip:hover {
+    transform: translateY(-3px);
+}
+
+.tip h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .about-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .tagline {
+        font-size: 1.2rem;
+    }
+    
+    .about-section, .baking-tips {
+        padding: 20px;
+    }
+}
+</style>
+{% endblock %}

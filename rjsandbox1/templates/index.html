@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Cookie Recipes{% endblock %}
+
+{% block content %}
+<!-- Main Content - Cookie recipe card grid using CSS Grid layout -->
+<main class="content grid-4-col" role="main">
+    <!-- Cookie recipe cards are generated in a loop from database data -->
+    {% for cookie in cookies %}
+    <article class="card" data-type="{{ cookie.cookie_type }}" data-cookie-id="{{ cookie.id }}">
+        {% set image_file = cookie.image_path or 'images/about.webp' %}
+        <img src="{{ url_for('static', filename=image_file) }}" alt="{{ cookie.image_alt or cookie.name }}" class="card-image">
+        <header class="card-header">
+            <p class="type">{{ cookie.cookie_type }}</p>
+            <h3><a href="{{ url_for('cookie_detail', cookie_id=cookie.id) }}" class="recipe-link">{{ cookie.name }}</a></h3>
+        </header>
+        <div class="card-body">
+            <p class="cookie-short-des">{{ cookie.description }}</p>
+            {% if cookie.difficulty %}
+            <p class="difficulty">Difficulty: {{ cookie.difficulty }}</p>
+            {% endif %}
+        </div>
+    </article>
+    {% else %}
+    <div class="no-recipes">
+        <p>No cookie recipes found. <a href="{{ url_for('add_cookie') }}">Add your first cookie recipe!</a></p>
+    </div>
+    {% endfor %}
+</main>
+{% endblock %}

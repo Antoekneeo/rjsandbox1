@@ -1,0 +1,479 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Cookie Jar{% endblock %}
+
+{% block content %}
+<main class="contact-container" role="main">
+    <div class="contact-hero">
+        <h1>Get in Touch</h1>
+        <p class="tagline">We'd love to hear from you! Share your cookie recipes, feedback, or just say hello.</p>
+        <div class="cookie-icons">
+            <span>📧</span><span>📱</span><span>💌</span>
+        </div>
+    </div>
+
+    <div class="contact-content">
+        <div class="contact-methods">
+            <section class="contact-form-section">
+                <h2>Send Us a Message</h2>
+                <form class="contact-form" action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="How should we call you?">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject">
+                            <option value="">What's this about?</option>
+                            <option value="recipe">Share a Recipe</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="6" required 
+                                  placeholder="Tell us what's on your mind..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">✉️</span> Send Message
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <aside class="contact-info">
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>Visit Us</h3>
+                    <p>123 Cookie Lane<br>Bakery District<br>New York, NY 10001</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p>+1 (555) 123-4567<br>Mon-Fri: 9am - 5pm EST</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">📧</div>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:hello@cookiejar.com">hello@cookiejar.com</a><br>We try to respond within 24 hours</p>
+                </div>
+                
+                <div class="social-links">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram">📸</a>
+                        <a href="#" aria-label="Facebook">👍</a>
+                        <a href="#" aria-label="Pinterest">📌</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+        
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq1">
+                        Can I submit my own cookie recipe?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq1" hidden>
+                        <p>Absolutely! We love discovering new cookie recipes. Use the contact form above to share your recipe with us. If we love it, we might even feature it on our site with credit to you!</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq2">
+                        Do you have gluten-free or vegan cookie recipes?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq2" hidden>
+                        <p>Yes! We have a growing collection of gluten-free, vegan, and other dietary-specific cookie recipes. Use the search function to filter by dietary preferences.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq3">
+                        Can I use your recipes for my bakery business?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq3" hidden>
+                        <p>Our recipes are free for personal use. If you'd like to use them commercially, please contact us for licensing information. We love supporting small businesses!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.contact-hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe8cc 100%);
+    border-radius: var(--border-radius);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 15a5 5 0 0 1 10 0v10a5 5 0 0 1-10 0V15zM75 40a5 5 0 0 1 0 10H65a5 5 0 0 1 0-10h10zM25 65a5 5 0 0 1 0-10h10a5 5 0 0 1 0 10H25z' fill='%23E67E22' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.contact-hero h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    font-family: 'Cookie', cursive;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.05);
+}
+
+.tagline {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cookie-icons {
+    font-size: 2rem;
+    letter-spacing: 15px;
+    margin: 20px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.contact-form-section {
+    background: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.contact-form-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.contact-form-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.info-card p, 
+.info-card a {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.info-card a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.info-card a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.social-links {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.social-links h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 1.8rem;
+}
+
+.social-icons a {
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px) scale(1.1);
+}
+
+.faq-section {
+    background: #f9f5f0;
+    padding: 50px 30px;
+    border-radius: var(--border-radius);
+    margin-bottom: 40px;
+}
+
+.faq-section h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    margin-bottom: 15px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 20px 25px;
+    text-align: left;
+    background: white;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+    background: #fff9f0;
+}
+
+.faq-question[aria-expanded="true"] {
+    background: var(--primary-color);
+    color: white;
+}
+
+.faq-question[aria-expanded="true"] .faq-toggle {
+    transform: rotate(45deg);
+}
+
+.faq-toggle {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+    font-weight: bold;
+}
+
+.faq-answer {
+    background: white;
+    padding: 0 25px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-answer p {
+    padding: 0 0 25px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.faq-question[aria-expanded="true"] + .faq-answer {
+    padding: 0 25px 25px;
+    max-height: 300px;
+}
+
+@media (max-width: 900px) {
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .tagline {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-form-section,
+    .info-card,
+    .social-links {
+        padding: 20px;
+    }
+    
+    .faq-section {
+        padding: 30px 20px;
+    }
+    
+    .faq-question {
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // FAQ accordion functionality
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const isExpanded = question.getAttribute('aria-expanded') === 'true';
+            const answer = document.getElementById(question.getAttribute('aria-controls'));
+            
+            // Close all other open questions
+            faqQuestions.forEach(q => {
+                if (q !== question) {
+                    q.setAttribute('aria-expanded', 'false');
+                    const otherAnswer = document.getElementById(q.getAttribute('aria-controls'));
+                    otherAnswer.style.maxHeight = '0';
+                    otherAnswer.style.padding = '0 25px';
+                }
+            });
+            
+            // Toggle current question
+            question.setAttribute('aria-expanded', !isExpanded);
+            
+            if (!isExpanded) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                answer.style.padding = '0 25px 25px';
+            } else {
+                answer.style.maxHeight = '0';
+                answer.style.padding = '0 25px';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

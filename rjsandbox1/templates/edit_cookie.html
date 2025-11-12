@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ cookie.name }} - Cookie Recipe{% endblock %}
+
+{% block content %}
+<main class="edit-recipe" role="main">
+    <h1>Edit Cookie Recipe</h1>
+    
+    {% if error %}
+    <div class="alert alert-error">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <form method="post" enctype="multipart/form-data" class="recipe-form">
+        <div class="form-group">
+            <label for="name">Cookie Name*</label>
+            <input type="text" id="name" name="name" value="{{ cookie.name }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="cookie_type">Cookie Type*</label>
+            <select id="cookie_type" name="cookie_type" required>
+                <option value="" {% if not cookie.cookie_type %}selected{% endif %}>Select a type</option>
+                <option value="Drop Cookie" {% if cookie.cookie_type == 'Drop Cookie' %}selected{% endif %}>Drop Cookie</option>
+                <option value="Bar Cookie" {% if cookie.cookie_type == 'Bar Cookie' %}selected{% endif %}>Bar Cookie</option>
+                <option value="Molded Cookie" {% if cookie.cookie_type == 'Molded Cookie' %}selected{% endif %}>Molded Cookie</option>
+                <option value="Rolled Cookie" {% if cookie.cookie_type == 'Rolled Cookie' %}selected{% endif %}>Rolled Cookie</option>
+                <option value="Refrigerator Cookie" {% if cookie.cookie_type == 'Refrigerator Cookie' %}selected{% endif %}>Refrigerator Cookie</option>
+                <option value="Pressed Cookie" {% if cookie.cookie_type == 'Pressed Cookie' %}selected{% endif %}>Pressed Cookie</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="short_description">Short Description*</label>
+            <textarea id="short_description" name="short_description" rows="2" required>{{ cookie.short_description or '' }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="long_description">Full Description</label>
+            <textarea id="long_description" name="long_description" rows="4">{{ cookie.long_description or '' }}</textarea>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="prep_time">Prep Time</label>
+                <input type="text" id="prep_time" name="prep_time" value="{{ cookie.prep_time or '' }}" placeholder="e.g., 15 min">
+            </div>
+            
+            <div class="form-group">
+                <label for="cook_time">Cook Time</label>
+                <input type="text" id="cook_time" name="cook_time" value="{{ cookie.cook_time or '' }}" placeholder="e.g., 10-12 min">
+            </div>
+            
+            <div class="form-group">
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" name="difficulty">
+                    <option value="" {% if not cookie.difficulty %}selected{% endif %}>Select difficulty</option>
+                    <option value="Easy" {% if cookie.difficulty == 'Easy' %}selected{% endif %}>Easy</option>
+                    <option value="Medium" {% if cookie.difficulty == 'Medium' or not cookie.difficulty %}selected{% endif %}>Medium</option>
+                    <option value="Hard" {% if cookie.difficulty == 'Hard' %}selected{% endif %}>Hard</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="yield_amount">Yield</label>
+                <input type="text" id="yield_amount" name="yield_amount" value="{{ cookie.yield_amount or '' }}" placeholder="e.g., 24 cookies">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="ingredients">Ingredients* (one per line)</label>
+            <textarea id="ingredients" name="ingredients" rows="6" required>{% if cookie.ingredients %}{{ cookie.ingredients|join('\n') }}{% endif %}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="directions">Directions* (one step per line)</label>
+            <textarea id="directions" name="directions" rows="8" required>{% if cookie.directions %}{{ cookie.directions|join('\n') }}{% endif %}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="dietary_info">Dietary Information</label>
+            <input type="text" id="dietary_info" name="dietary_info" value="{{ cookie.dietary_info or '' }}" placeholder="e.g., Vegetarian, Gluten-Free">
+        </div>
+        
+        <div class="form-group">
+            <label for="storage_instructions">Storage Instructions</label>
+            <textarea id="storage_instructions" name="storage_instructions" rows="2">{{ cookie.storage_instructions or '' }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="image-upload">Recipe Image</label>
+            {% if cookie.image_path and cookie.image_path != 'images/about.webp' %}
+            <div class="current-image">
+                <img src="{{ url_for('static', filename=cookie.image_path) }}" alt="{{ cookie.image_alt }}" style="max-width: 200px; display: block; margin-bottom: 10px;">
+                <label>
+                    <input type="checkbox" name="remove_image" value="1"> Remove current image
+                </label>
+            </div>
+            {% endif %}
+            <input type="file" id="image-upload" name="image-upload" accept="image/*">
+            <small>Upload a new image (PNG, JPG, JPEG, WEBP, GIF)</small>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{{ url_for('cookie_detail', cookie_id=cookie.id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</main>
+
+<style>
+.edit-recipe {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.recipe-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #4a90e2;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #357abd;
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #e0e0e0;
+}
+
+.alert {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.current-image {
+    margin-bottom: 1rem;
+}
+
+.current-image img {
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

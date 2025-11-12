@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cookie.name }} - Cookie Recipe{% endblock %}
+
+{% block content %}
+<main class="recipe-detail" role="main">
+    <article class="recipe-card">
+        <header class="recipe-header">
+            <h1>{{ cookie.name }}</h1>
+            <p class="cookie-type">{{ cookie.cookie_type }}</p>
+            {% if cookie.image_path %}
+            <div class="recipe-image">
+                <img src="{{ url_for('static', filename=cookie.image_path) }}" alt="{{ cookie.image_alt }}">
+            </div>
+            {% endif %}
+            <div class="recipe-meta">
+                {% if cookie.prep_time %}<p><strong>Prep Time:</strong> {{ cookie.prep_time }}</p>{% endif %}
+                {% if cookie.cook_time %}<p><strong>Cook Time:</strong> {{ cookie.cook_time }}</p>{% endif %}
+                {% if cookie.difficulty %}<p><strong>Difficulty:</strong> {{ cookie.difficulty }}</p>{% endif %}
+                {% if cookie.yield_amount %}<p><strong>Yield:</strong> {{ cookie.yield_amount }}</p>{% endif %}
+                {% if cookie.dietary_info %}<p><strong>Dietary Info:</strong> {{ cookie.dietary_info }}</p>{% endif %}
+            </div>
+        </header>
+
+        <div class="recipe-content">
+            {% if cookie.long_description %}
+            <section class="recipe-description">
+                <h2>About This Recipe</h2>
+                <p>{{ cookie.long_description }}</p>
+            </section>
+            {% endif %}
+
+            <div class="recipe-details">
+                <section class="ingredients">
+                    <h2>Ingredients</h2>
+                    <ul>
+                        {% for ingredient in cookie.ingredients %}
+                        <li>{{ ingredient }}</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+
+                <section class="directions">
+                    <h2>Directions</h2>
+                    <ol>
+                        {% for step in cookie.directions %}
+                        <li>{{ step }}</li>
+                        {% endfor %}
+                    </ol>
+                </section>
+            </div>
+
+            {% if cookie.storage_instructions %}
+            <section class="storage">
+                <h2>Storage Instructions</h2>
+                <p>{{ cookie.storage_instructions }}</p>
+            </section>
+            {% endif %}
+        </div>
+
+        <footer class="recipe-footer">
+            <div class="recipe-actions">
+                <a href="{{ url_for('edit_cookie', cookie_id=cookie.id) }}" class="btn btn-edit">Edit Recipe</a>
+                <form action="{{ url_for('delete_cookie', cookie_id=cookie.id) }}" method="post" class="delete-form">
+                    <button type="submit" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this recipe? This cannot be undone.');">Delete Recipe</button>
+                </form>
+            </div>
+        </footer>
+    </article>
+</main>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.recipe-detail {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.recipe-header {
+    padding: 2rem;
+    text-align: center;
+    background: #f9f9f9;
+    border-bottom: 1px solid #eee;
+}
+
+.recipe-header h1 {
+    margin: 0 0 0.5rem;
+    color: #333;
+}
+
+.cookie-type {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.recipe-image {
+    max-width: 100%;
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.recipe-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    color: #555;
+}
+
+.recipe-meta p {
+    margin: 0.5rem 0;
+}
+
+.recipe-content {
+    padding: 2rem;
+}
+
+.recipe-details {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.ingredients, .directions {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 6px;
+}
+
+.ingredients ul, .directions ol {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0 0;
+}
+
+.ingredients li, .directions li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.recipe-footer {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid #eee;
+    background: #f9f9f9;
+}
+
+.recipe-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-edit {
+    background-color: #4a90e2;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #357abd;
+}
+
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+}
+
+@media (max-width: 768px) {
+    .recipe-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .recipe-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .recipe-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+{% endblock %}
